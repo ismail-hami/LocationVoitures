@@ -29,9 +29,10 @@ builder.Services.AddScoped<TarifService>();
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();   // creates the database and tables
     await LocationVoitures.Web.SeedData.InitializeAsync(scope.ServiceProvider, app.Configuration);
 }
-
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
