@@ -1,0 +1,31 @@
+@model List<LocationVoitures.Data.Vehicule>
+<div class="entete">
+    <h2>Véhicules</h2>
+    <div>
+        <a asp-action="Edit" asp-route-id="0" class="btn btn-primary">Ajouter</a>
+        <a asp-action="Importer" class="btn btn-outline-primary">Importer depuis l'API</a>
+    </div>
+</div>
+<p class="text-danger">@TempData["Erreur"]</p>
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Photo</th><th>Véhicule</th><th>Immatriculation</th><th>Catégorie</th><th>Prix / jour</th><th>Statut</th><th>Actions</th></tr>
+    @foreach (var v in Model)
+    {
+        <tr>
+            <td>@if (v.Photos.Count > 0) { <img src="@v.Photos[0]" width="90" alt="@v.Modele" /> }</td>
+            <td>@v.Marque @v.Modele</td>
+            <td>@v.Immatriculation</td>
+            <td>@v.Categorie?.Libelle</td>
+            <td>@v.PrixJournalier.ToString("0") MAD</td>
+            <td><span class="badge">@v.Statut</span></td>
+            <td>
+                <form asp-action="Delete" asp-route-id="@v.Id" method="post">
+                    <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-secondary">Modifier</a>
+                    <button class="btn btn-sm btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+</div>

@@ -1,0 +1,14 @@
+<section class="accueil">
+    <h1>Réservez votre voiture avant de prendre la route</h1>
+    <div class="route"></div>
+    <form asp-controller="Recherche" asp-action="Index" method="get" class="row g-3 align-items-end">
+        <label class="col-md-3">Début
+            <input type="date" name="Debut" required class="form-control" value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+        </label>
+        <label class="col-md-3">Retour
+            <input type="date" name="Fin" required class="form-control" value="@DateTime.Today.AddDays(4).ToString("yyyy-MM-dd")" />
+        </label>
+        <label class="col-md-3">Ville <input name="Ville" placeholder="Casablanca" class="form-control" /></label>
+        <div class="col-md-3"><button class="btn btn-os w-100">Voir les voitures</button></div>
+    </form>
+</section>

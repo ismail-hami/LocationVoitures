@@ -1,0 +1,59 @@
+@using LocationVoitures.Data
+@model List<Reservation>
+<div class="entete">
+    <h2>Réservations</h2>
+    <div>
+        <a asp-action="Calendrier" class="btn btn-outline-primary">Calendrier</a>
+        <a asp-action="Comptoir" class="btn btn-primary">Réservation au comptoir</a>
+    </div>
+</div>
+<p class="text-danger">@TempData["Erreur"]</p>
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Client</th><th>Véhicule</th><th>Dates</th><th>Total</th><th>Statut</th><th>Actions</th></tr>
+    @foreach (var r in Model)
+    {
+        var couleur = r.Statut switch
+        {
+            StatutReservation.EnAttente => "text-bg-warning",
+            StatutReservation.Annulee => "text-bg-danger",
+            StatutReservation.Terminee => "text-bg-secondary",
+            _ => ""
+        };
+        <tr>
+            <td>
+                @r.Client?.Nom<br />
+                <a asp-action="Piece" asp-route-id="@r.ClientId" asp-route-permis="false">CIN</a>
+                <a asp-action="Piece" asp-route-id="@r.ClientId" asp-route-permis="true" class="ms-2">Permis</a>
+            </td>
+            <td>@r.Vehicule?.Marque @r.Vehicule?.Modele</td>
+            <td>@r.DateDebut.ToString("dd/MM/yyyy")<br />@r.DateFin.ToString("dd/MM/yyyy")</td>
+            <td>@r.PrixTotal MAD</td>
+            <td><span class="badge @couleur">@r.Statut</span></td>
+            <td>
+                @if (r.Statut == StatutReservation.EnAttente)
+                {
+                    <form asp-action="Decider" asp-route-id="@r.Id" method="post">
+                        <button name="accepter" value="true" class="btn btn-sm btn-success">Confirmer</button>
+                        <button name="accepter" value="false" class="btn btn-sm btn-danger">Refuser</button>
+                    </form>
+                }
+                else if (r.Statut != StatutReservation.Annulee)
+                {
+                    <a asp-controller="Documents" asp-action="Telecharger" asp-route-id="@r.Id" asp-route-facture="false">Contrat</a>
+                    <a asp-controller="Documents" asp-action="Telecharger" asp-route-id="@r.Id" asp-route-facture="true" class="ms-2">Facture</a>
+                }
+                @if (r.Statut is StatutReservation.Confirmee or StatutReservation.EnCours)
+                {
+                    <form asp-action="EtatLieux" asp-route-id="@r.Id" method="post" class="d-flex gap-1 mt-2">
+                        <input name="km" type="number" min="0" required placeholder="Km" class="form-control form-control-sm" />
+                        <input name="carburant" type="number" min="0" max="100" required placeholder="Carburant %" class="form-control form-control-sm" />
+                        <input name="dommages" placeholder="Dommages" class="form-control form-control-sm" />
+                        <button class="btn btn-sm btn-primary">@(r.Statut == StatutReservation.Confirmee ? "Départ" : "Retour")</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>
+</div>

@@ -1,0 +1,29 @@
+@model List<LocationVoitures.Web.Models.UtilisateurLigne>
+<h2>Utilisateurs</h2>
+<p class="text-danger">@TempData["Erreur"]</p>
+<form asp-action="Creer" method="post" class="panneau row g-2 mx-0 mb-4">
+    <div class="col-md"><input name="Nom" required placeholder="Nom" class="form-control" /></div>
+    <div class="col-md"><input name="Email" type="email" required placeholder="Email" class="form-control" /></div>
+    <div class="col-md"><input name="Password" type="password" required placeholder="Mot de passe" class="form-control" /></div>
+    <div class="col-md"><select name="Role" class="form-select"><option>Agent</option><option>Admin</option></select></div>
+    <div class="col-md-auto"><button class="btn btn-primary">Créer</button></div>
+</form>
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>État</th><th>Actions</th></tr>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Nom</td>
+            <td>@u.Email</td>
+            <td>@u.Roles</td>
+            <td>@(u.Desactive ? "Désactivé" : "Actif")</td>
+            <td>
+                <form asp-action="Basculer" asp-route-id="@u.Id" method="post">
+                    <button class="btn btn-sm btn-secondary">@(u.Desactive ? "Activer" : "Désactiver")</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+</div>

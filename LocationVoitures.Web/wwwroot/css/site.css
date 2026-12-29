@@ -1,0 +1,238 @@
+/* 60% cream (pages), 30% brown (menu, hero, text), 10% baby blue (actions) */
+:root {
+    --creme: #f2e8da;
+    --creme-clair: #faf5ed;
+    --brun: #3b2418;
+    --bleu: #8ec5ff;
+    --bleu-fonce: #6db2f7;
+    --bs-body-bg: var(--creme);
+    --bs-body-color: var(--brun);
+    --bs-body-font-family: "Overpass", "Segoe UI", sans-serif;
+    --bs-link-color-rgb: 59, 36, 24;
+    --bs-link-hover-color-rgb: 59, 36, 24;
+}
+
+h1, h2, h5 {
+    font-weight: 800;
+}
+
+h2 {
+    margin-bottom: 1.25rem;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--brun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--bleu);
+}
+
+/* Menu and home banner */
+.barre, .accueil {
+    background: var(--brun);
+    color: var(--creme);
+}
+
+.barre {
+    border-bottom: 4px solid var(--bleu);
+}
+
+    .barre .nav-link, .barre .navbar-brand, .barre .btn-link {
+        color: var(--creme);
+        text-decoration: none;
+    }
+
+        .barre .nav-link:hover, .barre .navbar-brand:hover, .barre .btn-link:hover {
+            color: var(--bleu);
+        }
+
+.accueil {
+    border-radius: 12px;
+    padding: 3rem 2rem;
+}
+
+    .accueil h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        max-width: 16ch;
+    }
+
+.route {
+    border-top: 4px dashed var(--bleu);
+    margin: 2rem 0;
+}
+
+/* Panels and car cards */
+.panneau, .card {
+    background: var(--creme-clair);
+    color: var(--brun);
+    border: 0;
+    border-radius: 12px;
+}
+
+.panneau {
+    padding: 1.25rem;
+    border-top: 5px solid var(--brun);
+}
+
+.card {
+    border-bottom: 5px solid var(--brun);
+    overflow: hidden;
+}
+
+.formulaire {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+/* Fields */
+.form-control, .form-select {
+    background-color: #fff;
+    color: var(--brun);
+    border-color: #a89484;
+}
+
+    .form-control:focus, .form-select:focus {
+        background-color: #fff;
+        color: var(--brun);
+        border-color: var(--brun);
+        box-shadow: 0 0 0 .25rem var(--bleu);
+    }
+
+    .form-control::placeholder {
+        color: #75645a;
+    }
+
+/* Buttons */
+.btn-primary, .btn-os {
+    --bs-btn-bg: var(--bleu);
+    --bs-btn-border-color: var(--bleu);
+    --bs-btn-color: var(--brun);
+    --bs-btn-hover-bg: var(--bleu-fonce);
+    --bs-btn-hover-border-color: var(--bleu-fonce);
+    --bs-btn-hover-color: var(--brun);
+    --bs-btn-active-bg: var(--bleu-fonce);
+    --bs-btn-active-border-color: var(--bleu-fonce);
+    --bs-btn-active-color: var(--brun);
+    font-weight: 800;
+}
+
+.btn-success {
+    --bs-btn-bg: var(--brun);
+    --bs-btn-border-color: var(--brun);
+    --bs-btn-color: var(--creme);
+    --bs-btn-hover-bg: #54372a;
+    --bs-btn-hover-border-color: #54372a;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #54372a;
+    --bs-btn-active-color: #fff;
+}
+
+.btn-danger, .btn-secondary, .btn-outline-primary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--brun);
+    --bs-btn-color: var(--brun);
+    --bs-btn-hover-bg: var(--brun);
+    --bs-btn-hover-border-color: var(--brun);
+    --bs-btn-hover-color: var(--creme);
+    --bs-btn-active-bg: var(--brun);
+    --bs-btn-active-border-color: var(--brun);
+    --bs-btn-active-color: var(--creme);
+}
+
+/* Tables and calendar */
+.table {
+    --bs-table-bg: var(--creme-clair);
+    --bs-table-color: var(--brun);
+    --bs-table-border-color: #d5c5b2;
+    vertical-align: middle;
+}
+
+    .table th {
+        background: var(--brun);
+        color: var(--creme);
+    }
+
+    .table td form {
+        margin: 0;
+    }
+
+    .table .table-success {
+        --bs-table-bg: var(--creme-clair);
+        --bs-table-color: var(--brun);
+    }
+
+    .table .table-danger {
+        --bs-table-bg: var(--brun);
+        --bs-table-color: var(--creme);
+    }
+
+/* Booking status */
+.badge {
+    background: var(--bleu) !important;
+    color: var(--brun) !important;
+}
+
+    .badge.text-bg-warning {
+        background: var(--creme) !important;
+        box-shadow: inset 0 0 0 1px var(--brun);
+    }
+
+    .badge.text-bg-danger, .badge.text-bg-secondary {
+        background: var(--brun) !important;
+        color: var(--creme) !important;
+    }
+
+/* Messages */
+.text-danger, .text-success, .text-info {
+    color: var(--brun) !important;
+}
+
+p.text-danger, p.text-success, p.text-info, div.validation-summary-errors {
+    background: #fff;
+    border-left: 6px solid var(--bleu);
+    padding: .5rem 1rem;
+    border-radius: 8px;
+}
+
+    p.text-danger:empty, p.text-success:empty, p.text-info:empty {
+        display: none;
+    }
+
+/* Photos and price */
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.sans-photo {
+    height: 180px;
+    display: grid;
+    place-items: center;
+    background: #e4d6c3;
+    color: var(--brun);
+}
+
+.photo-fiche {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.prix {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* Page title with its buttons */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+    .entete h2 {
+        margin: 0;
+    }

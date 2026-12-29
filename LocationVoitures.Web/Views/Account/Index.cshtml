@@ -1,0 +1,15 @@
+﻿@model RegisterViewModel
+<h2>Créer un compte</h2><a asp-action="Calendrier" class="btn btn-outline-primary mb-3">Calendrier</a>
+<a asp-action="Comptoir" class="btn btn-primary mb-3">Réservation au comptoir</a>
+<form asp-action="Register" method="post" class="col-md-5">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    @foreach (var p in ViewData.ModelMetadata.Properties)
+    {
+        <label asp-for="@p.PropertyName" class="form-label">@p.GetDisplayName()</label>
+        <input asp-for="@p.PropertyName" class="form-control mb-2" />
+    }
+    <button class="btn btn-primary">S'inscrire</button>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

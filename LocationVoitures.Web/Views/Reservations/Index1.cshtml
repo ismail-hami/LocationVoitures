@@ -1,0 +1,13 @@
+﻿@if (User.IsInRole("Client"))
+{
+    <form asp-controller="Reservations" asp-action="Reserver" method="post">
+        <input type="hidden" name="vehiculeId" value="@Model.Id" />
+        <input type="hidden" name="debut" value="@Context.Request.Query["debut"]" />
+        <input type="hidden" name="fin" value="@Context.Request.Query["fin"]" />
+        <button class="btn btn-primary">Réserver</button>
+    </form>
+}
+else
+{
+    <p><a asp-controller="Account" asp-action="Login">Connectez-vous avec un compte client</a> pour réserver.</p>
+}

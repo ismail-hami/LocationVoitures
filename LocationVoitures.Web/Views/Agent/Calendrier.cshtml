@@ -1,0 +1,27 @@
+@using LocationVoitures.Data
+@model List<Reservation>
+@{
+    var jours = Enumerable.Range(0, 14).Select(i => DateOnly.FromDateTime(DateTime.Today).AddDays(i)).ToList();
+    var vehicules = (List<Vehicule>)ViewBag.Vehicules;
+}
+<h2>Disponibilité (14 jours)</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-sm text-center">
+    <tr>
+        <th>Véhicule</th>
+        @foreach (var j in jours) { <th>@j.ToString("dd/MM")</th> }
+    </tr>
+    @foreach (var v in vehicules)
+    {
+        <tr>
+            <td>@v.Marque @v.Modele</td>
+            @foreach (var j in jours)
+            {
+                var occupe = Model.Any(r => r.VehiculeId == v.Id && r.Statut != StatutReservation.Annulee
+                    && r.DateDebut <= j && j < r.DateFin);
+                <td class="@(occupe ? "table-danger" : "table-success")">@(occupe ? "Pris" : "Libre")</td>
+            }
+        </tr>
+    }
+</table>
+</div>

@@ -1,0 +1,22 @@
+@model List<string>
+<div class="panneau">
+    <h2>Importer depuis l'API</h2>
+    <form asp-action="Importer" method="get" class="d-flex gap-2 mb-3">
+        <input name="marque" value="@ViewBag.Marque" placeholder="Marque (ex : Toyota)" class="form-control w-auto" />
+        <button class="btn btn-secondary">Chercher</button>
+    </form>
+    @if (Model.Count > 0)
+    {
+        <form asp-action="Importer" method="post">
+            <input type="hidden" name="marque" value="@ViewBag.Marque" />
+            <input type="number" name="prix" min="1" required placeholder="Prix par jour (MAD)" class="form-control w-auto mb-3" />
+            <div class="row">
+                @foreach (var nom in Model)
+                {
+                    <label class="col-sm-6 col-lg-3"><input type="checkbox" name="modeles" value="@nom" /> @nom</label>
+                }
+            </div>
+            <button class="btn btn-primary mt-3">Enregistrer dans la base</button>
+        </form>
+    }
+</div>

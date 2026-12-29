@@ -1,0 +1,15 @@
+<div class="formulaire panneau">
+    <h2>Réservation au comptoir</h2>
+    <p class="text-danger">@TempData["Erreur"]</p>
+    <form asp-action="Comptoir" method="post">
+        <label class="form-label">Client</label>
+        <select name="clientId" asp-items="ViewBag.Clients" class="form-select mb-2"></select>
+        <label class="form-label">Véhicule</label>
+        <select name="vehiculeId" asp-items="ViewBag.Vehicules" class="form-select mb-2"></select>
+        <label class="form-label">Début</label>
+        <input name="debut" type="date" required class="form-control mb-2" />
+        <label class="form-label">Retour</label>
+        <input name="fin" type="date" required class="form-control mb-3" />
+        <button class="btn btn-primary w-100">Réserver</button>
+    </form>
+</div>

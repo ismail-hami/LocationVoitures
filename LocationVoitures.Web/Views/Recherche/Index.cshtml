@@ -1,0 +1,55 @@
+@using LocationVoitures.Data
+@model RechercheViewModel
+<h2>Trouver une voiture</h2>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="get" class="panneau row g-3 mx-0 mb-4">
+    <label class="col-md-3">Début <input asp-for="Debut" class="form-control" /></label>
+    <label class="col-md-3">Retour <input asp-for="Fin" class="form-control" /></label>
+    <label class="col-md-3">Ville <input asp-for="Ville" class="form-control" /></label>
+    <label class="col-md-3">Marque <input asp-for="Marque" class="form-control" /></label>
+    <label class="col-md-3">Catégorie
+        <select asp-for="CategorieId" asp-items="ViewBag.Categories" class="form-select"><option value="">Toutes</option></select>
+    </label>
+    <label class="col-md-3">Prix max par jour <input asp-for="PrixMax" class="form-control" /></label>
+    <label class="col-md-3">Carburant
+        <select asp-for="Carburant" asp-items="Html.GetEnumSelectList<Carburant>()" class="form-select"><option value="">Tous</option></select>
+    </label>
+    <label class="col-md-3">Boîte
+        <select asp-for="Boite" asp-items="Html.GetEnumSelectList<BoiteVitesses>()" class="form-select"><option value="">Toutes</option></select>
+    </label>
+    <div>
+        <button name="Page" value="1" class="btn btn-primary">Rechercher</button>
+        @if (Model.Resultats.Count == 9)
+        {
+            <button name="Page" value="@(Model.Page + 1)" class="btn btn-secondary">Page suivante</button>
+        }
+    </div>
+</form>
+<div class="row g-4">
+    @foreach (var v in Model.Resultats)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <div class="card h-100">
+                @if (v.Photos.Count > 0)
+                {
+                    <img src="@v.Photos[0]" class="card-img-top" alt="@v.Marque @v.Modele" />
+                }
+                else
+                {
+                    <div class="sans-photo">Photo à venir</div>
+                }
+                <div class="card-body">
+                    <h5>@v.Marque @v.Modele</h5>
+                    <p class="mb-2">@v.Categorie?.Libelle, @v.Ville</p>
+                    <p><span class="prix">@v.PrixJournalier.ToString("0") MAD</span> par jour</p>
+                    <a asp-action="Details" asp-route-id="@v.Id" asp-route-debut="@Model.Debut.ToString("yyyy-MM-dd")"
+                       asp-route-fin="@Model.Fin.ToString("yyyy-MM-dd")" class="btn btn-primary">Voir la voiture</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@if (Model.Resultats.Count == 0)
+{
+    <p>Aucune voiture disponible. Essayez d'autres dates ou retirez un filtre.</p>
+}

@@ -1,0 +1,47 @@
+@using LocationVoitures.Data
+@model VehiculeViewModel
+<div class="formulaire panneau">
+    <h2>Véhicule</h2>
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <label asp-for="Immatriculation" class="form-label"></label>
+        <input asp-for="Immatriculation" class="form-control mb-2" />
+        <label asp-for="Marque" class="form-label"></label>
+        <input asp-for="Marque" class="form-control mb-2" />
+        <label asp-for="Modele" class="form-label"></label>
+        <input asp-for="Modele" list="modeles" class="form-control mb-2" />
+        <label asp-for="Annee" class="form-label"></label>
+        <input asp-for="Annee" class="form-control mb-2" />
+        <label asp-for="Ville" class="form-label"></label>
+        <input asp-for="Ville" class="form-control mb-2" />
+        <label asp-for="Places" class="form-label"></label>
+        <input asp-for="Places" class="form-control mb-2" />
+        <label asp-for="Kilometrage" class="form-label"></label>
+        <input asp-for="Kilometrage" class="form-control mb-2" />
+        <label asp-for="PrixJournalier" class="form-label"></label>
+        <input asp-for="PrixJournalier" class="form-control mb-2" />
+        <label asp-for="DateExpirationAssurance" class="form-label"></label>
+        <input asp-for="DateExpirationAssurance" class="form-control mb-2" />
+        <label asp-for="Carburant" class="form-label"></label>
+        <select asp-for="Carburant" asp-items="Html.GetEnumSelectList<Carburant>()" class="form-select mb-2"></select>
+        <label asp-for="Boite" class="form-label"></label>
+        <select asp-for="Boite" asp-items="Html.GetEnumSelectList<BoiteVitesses>()" class="form-select mb-2"></select>
+        <label asp-for="Statut" class="form-label"></label>
+        <select asp-for="Statut" asp-items="Html.GetEnumSelectList<StatutVehicule>()" class="form-select mb-2"></select>
+        <label asp-for="Photo" class="form-label"></label>
+        <input asp-for="Photo" class="form-control mb-3" />
+        <button class="btn btn-primary w-100">Enregistrer</button>
+    </form>
+</div>
+<datalist id="modeles"></datalist>
+@section Scripts {
+<script>
+    const marque = document.getElementById('Marque');
+    marque.addEventListener('change', async () => {
+        const r = await fetch('/Vehicules/Modeles?marque=' + encodeURIComponent(marque.value));
+        const noms = await r.json();
+        document.getElementById('modeles').replaceChildren(...noms.map(n => new Option(n)));
+    });
+</script>
+}

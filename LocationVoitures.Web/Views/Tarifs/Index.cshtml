@@ -1,0 +1,30 @@
+@using LocationVoitures.Data
+@model List<Tarif>
+<h2>Tarifs</h2>
+<form asp-action="Ajouter" method="post" class="panneau row g-2 mx-0 mb-4">
+    <div class="col-md"><select name="CategorieId" asp-items="ViewBag.Categories" class="form-select"></select></div>
+    <div class="col-md"><select name="Type" asp-items="Html.GetEnumSelectList<TypeTarif>()" class="form-select"></select></div>
+    <div class="col-md"><input name="DateDebut" type="date" required class="form-control" /></div>
+    <div class="col-md"><input name="DateFin" type="date" required class="form-control" /></div>
+    <div class="col-md"><input name="Prix" type="number" min="-90" max="200" required placeholder="%" class="form-control" /></div>
+    <div class="col-md-auto"><button class="btn btn-primary">Ajouter</button></div>
+</form>
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Catégorie</th><th>Type</th><th>Dates</th><th>Pourcentage</th><th>Actions</th></tr>
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.Categorie?.Libelle</td>
+            <td>@t.Type</td>
+            <td>@t.DateDebut.ToString("dd/MM/yyyy") au @t.DateFin.ToString("dd/MM/yyyy")</td>
+            <td>@t.Prix %</td>
+            <td>
+                <form asp-action="Supprimer" asp-route-id="@t.Id" method="post">
+                    <button class="btn btn-sm btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+</div>

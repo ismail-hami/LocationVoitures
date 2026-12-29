@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LocationVoitures.Data/LocationVoitures.Data.csproj" />
+  <Project Path="LocationVoitures.Services/LocationVoitures.Services.csproj" />
+  <Project Path="LocationVoitures.Web/LocationVoitures.Web.csproj" />
+</Solution>

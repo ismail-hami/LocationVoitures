@@ -1,0 +1,32 @@
+@using LocationVoitures.Data
+@model List<Reservation>
+<h2>Mes réservations</h2>
+<p class="text-info">@TempData["Message"]</p>
+<div class="table-responsive">
+<table class="table">
+    <tr><th>Véhicule</th><th>Début</th><th>Retour</th><th>Total</th><th>Statut</th><th>Actions</th></tr>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Vehicule?.Marque @r.Vehicule?.Modele</td>
+            <td>@r.DateDebut.ToString("dd/MM/yyyy")</td>
+            <td>@r.DateFin.ToString("dd/MM/yyyy")</td>
+            <td>@r.PrixTotal MAD</td>
+            <td><span class="badge">@r.Statut</span></td>
+            <td>
+                @if (r.Statut is not (StatutReservation.EnAttente or StatutReservation.Annulee))
+                {
+                    <a asp-controller="Documents" asp-action="Telecharger" asp-route-id="@r.Id" asp-route-facture="false">Contrat</a>
+                    <a asp-controller="Documents" asp-action="Telecharger" asp-route-id="@r.Id" asp-route-facture="true" class="ms-2">Facture</a>
+                }
+                @if (r.Statut is StatutReservation.EnAttente or StatutReservation.Confirmee && r.DateDebut > DateOnly.FromDateTime(DateTime.Today))
+                {
+                    <form asp-action="Annuler" asp-route-id="@r.Id" method="post">
+                        <button class="btn btn-sm btn-danger">Annuler</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>
+</div>

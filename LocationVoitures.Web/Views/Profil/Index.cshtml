@@ -1,0 +1,23 @@
+@model ProfilViewModel
+<div class="formulaire panneau">
+    <h2>Mon profil</h2>
+    <p class="text-success">@TempData["Message"]</p>
+    <form asp-action="Index" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control mb-2" />
+        <label asp-for="Telephone" class="form-label"></label>
+        <input asp-for="Telephone" class="form-control mb-2" />
+        <label asp-for="Cin" class="form-label"></label>
+        <input asp-for="Cin" class="form-control mb-2" />
+        <label asp-for="NumeroPermis" class="form-label"></label>
+        <input asp-for="NumeroPermis" class="form-control mb-2" />
+        <label asp-for="DateObtentionPermis" class="form-label"></label>
+        <input asp-for="DateObtentionPermis" class="form-control mb-2" />
+        <label asp-for="PieceCin" class="form-label"></label>
+        <input asp-for="PieceCin" class="form-control mb-2" />
+        <label asp-for="PiecePermis" class="form-label"></label>
+        <input asp-for="PiecePermis" class="form-control mb-3" />
+        <button class="btn btn-primary w-100">Enregistrer</button>
+    </form>
+</div>

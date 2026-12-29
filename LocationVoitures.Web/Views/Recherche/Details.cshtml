@@ -1,0 +1,33 @@
+@model LocationVoitures.Data.Vehicule
+<div class="row g-4">
+    <div class="col-lg-7">
+        @if (Model.Photos.Count > 0)
+        {
+            <img src="@Model.Photos[0]" class="photo-fiche" alt="@Model.Marque @Model.Modele" />
+        }
+        else
+        {
+            <div class="sans-photo">Photo à venir</div>
+        }
+    </div>
+    <div class="col-lg-5">
+        <div class="panneau">
+            <h2>@Model.Marque @Model.Modele (@Model.Annee)</h2>
+            <p>@Model.Ville, @Model.Carburant, boîte @Model.Boite, @Model.Places places</p>
+            <p><span class="prix">@ViewBag.Total MAD</span> pour @ViewBag.Jours jour(s)</p>
+            @if (User.IsInRole("Client"))
+            {
+                <form asp-controller="Reservations" asp-action="Reserver" method="post">
+                    <input type="hidden" name="vehiculeId" value="@Model.Id" />
+                    <input type="hidden" name="debut" value="@Context.Request.Query["debut"]" />
+                    <input type="hidden" name="fin" value="@Context.Request.Query["fin"]" />
+                    <button class="btn btn-primary w-100">Réserver</button>
+                </form>
+            }
+            else
+            {
+                <p><a asp-controller="Account" asp-action="Login">Connectez-vous avec un compte client</a> pour réserver.</p>
+            }
+        </div>
+    </div>
+</div>
